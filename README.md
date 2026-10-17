@@ -1,0 +1,22 @@
+# libnucleus — the C driver
+
+> **This repository mirrors
+> [`drivers/c`](https://github.com/davidsarosi92/nucleus/tree/main/drivers/c)
+> of [nucleus](https://github.com/davidsarosi92/nucleus)**, where the driver
+> is developed and tested beside the server: issues and pull requests go
+> there.  Each commit here is one of nucleus's, named by its
+> `nucleus-commit:` line.
+
+C99, no dependencies (POSIX sockets; Winsock on Windows — not yet tested in
+CI).  `nucleus.h` documents the API: `nc_connect`, `nc_query` (the last
+statement's result, or NULL with an `nc_error` holding the SQLSTATE),
+`nc_value_at`, `nc_format`, `nc_close`.  Values are `nc_value` (numeric as a
+128-bit mantissa and scale, dates as days and timestamps as µs since
+2000-01-01).
+
+```sh
+make                # build/libnucleus.a
+make test           # build/test_nucleus (needs a running server)
+```
+
+Or compile `nucleus.c` into your program.  Example: `examples/c/quickstart.c`.
