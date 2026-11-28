@@ -129,8 +129,25 @@ Adding, taking, finishing and failing by hand are statements: `INSERT`,
 `TAKE FROM jobs LIMIT n`, `FINISH TASK id OF jobs ATTEMPT n` (in the
 work's transaction), `FAIL TASK id OF jobs ATTEMPT n ERROR 'why'`.
 
+## Live queries
+
+A query's result as the commits change it (nucleus DOCS.md §8.47): rows
+of `(nc_ts, nc_diff, columns...)`, the first result each `+1`, then each
+batch of changes for the caller to apply.
+
+```c
+nc_value p = nc_bool(0);
+nc_result *r = nc_subscribe(db, "open_tasks", "SELECT id, title FROM tasks WHERE done = $1", &p, 1, &err);
+/* ... the first result ... */
+nc_result_free(r);
+r = nc_changes(db, "open_tasks", 30000, &err);   /* waits up to 30 s */
+/* each row: nc_ts, nc_diff (+n came, -n went), then the columns */
+nc_result_free(r);
+nc_unsubscribe(db, "open_tasks", &err);
+```
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/377ee0c80898d4e55a8a55d7ac87ad6f41ec7e6a/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/6a402378457d0d776dce0817c5d6ff37cff3cd22/COPYRIGHT)).
