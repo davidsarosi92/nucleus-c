@@ -61,6 +61,23 @@ make test           # build/test_nucleus (needs a running server)
 
 Or compile `nucleus.c` into your program.  Example: `examples/c/quickstart.c`.
 
+## Cancelling a statement
+
+```c
+nc_cancel_token *t = nc_cancel_token_new(db);   /* of the next statement */
+/* another thread: */ nc_cancel(t, &err);       /* 1 stopped, 0 it had ended, -1 err */
+r = nc_query(db, "SELECT ...", NULL, 0, &err);  /* NULL, err.code 57014 */
+nc_cancel_token_free(t);
+```
+
+It names that one alone: late, it stops nothing — never the
+statement after it — and early, the statement ends as it starts.  The
+server answers over a connection of its own (protocol version 17;
+no token,
+NULL, from an older server and on `nc_connect_io`), the statement ends with `57014`, and the connection goes on.
+
+> **New in 0.4.8.** `nc_cancel_token_new`, `nc_cancel`, `nc_cancel_token_free`.
+
 ## Encrypted columns
 
 A column's values encrypted here and decrypted here: the server stores
@@ -185,4 +202,4 @@ cluster").
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/2a5e60ba113235be24896a9be6ca6a01870f294d/COPYRIGHT)).
