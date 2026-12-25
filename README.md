@@ -34,7 +34,10 @@ in a build with OpenSSL (`make TLS=openssl`, which defines
 checks the server against the system's CAs, `cfg.tls_ca` against a PEM
 file, `cfg.tls_no_verify = 1` not at all; `cfg.tls_cert` / `tls_key`
 show a client certificate; `nc_tls_supported()` says whether the build
-can.  `cfg.token` logs in with an OpenID Connect identity token instead of
+can.  Another library's TLS, or a tunnel: `cfg.dial` opens each
+transport (`nc_dialed`: how to send and receive, whether it is encrypted,
+its channel binding), for `hosts`, a failover and a cancellation too (new
+in nucleus 0.5.0; the Swift driver's is Apple's).  `cfg.token` logs in with an OpenID Connect identity token instead of
 the password.  Large results stream (protocol version 6):
 `nc_cursor_open(db, sql, params, n, fetch, &err)`, then `nc_cursor_next`
 (1 a row — row 0 of `nc_cursor_result` —, 0 the end, -1 an error), and
@@ -203,4 +206,4 @@ cluster").
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/80ba2715aa649663832441e0bb68fbb8df64ede8/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/d8fa77b18abbed5cb7a11782fc9f2b97f2fed2e8/COPYRIGHT)).
